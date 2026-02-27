@@ -1,0 +1,12 @@
+
+
+<h1>Todo List</h1>
+
+@if (!todos().length) {
+    <p>Loading todos...</p>
+}
+<ul class="todos">
+@for (todo of todos(); track todo.id) {
+ <app-todo-items  (todoToggled)="updateTodoItems($event)"  [todo]="todo"></app-todo-items>
+}
+</ul>
